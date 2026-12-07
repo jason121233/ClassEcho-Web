@@ -1,7 +1,7 @@
 {
   "name": "class-echo-web",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "课堂回声 Web 版 —— 手机浏览器里的实时字幕、课堂问答与课后总结",
   "license": "SEE LICENSE IN LICENSE",

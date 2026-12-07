@@ -321,7 +321,7 @@ export function SettingsPage() {
             <LogoMark size={42} />
             <div>
               <strong>课堂回声 · Web 版</strong>
-              <small>v1.0.0 · 与 Android 版同源思路</small>
+              <small>v1.0.1 · 与 Android 版同源思路</small>
             </div>
           </div>
           <p>
