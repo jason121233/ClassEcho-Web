@@ -163,7 +163,7 @@ export function ProviderEditor({ open, kind, initial, onClose, onSave, onDelete 
               label="名称"
               value={draft.name}
               onChange={(v) => patch({ name: v })}
-              placeholder={kind === 'llm' ? '例如：DeepSeek 主账号' : '例如：Groq 语音'}
+              placeholder={kind === 'llm' ? '例如：DeepSeek 主账号' : '例如：硅基流动语音'}
             />
 
             {isLlm(draft) && (

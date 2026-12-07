@@ -22,10 +22,10 @@ export function defaultSettings(): Settings {
     asrProviders: [
       {
         id: DEFAULT_ASR_ID,
-        name: 'Groq Whisper',
-        baseUrl: 'https://api.groq.com/openai/v1',
+        name: '硅基流动 SenseVoice',
+        baseUrl: 'https://api.siliconflow.cn/v1',
         apiKey: '',
-        model: 'whisper-large-v3-turbo',
+        model: 'FunAudioLLM/SenseVoiceSmall',
       },
     ],
     routing: {

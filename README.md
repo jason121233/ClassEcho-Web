@@ -45,7 +45,7 @@ Android 版是原生 App，iPhone 用不上，上架 App Store 又要开发者�
 
 1. 用手机浏览器打开上面的网址。建议 Safari 或 Chrome。
 2. 按引导选择识别方式：
-   - **云端识别（推荐）**：填一个 OpenAI 兼容的语音识别服务，例如 Groq 的 `https://api.groq.com/openai/v1` + `whisper-large-v3-turbo`。逐句上传，长课堂更稳，按服务商价格计费。
+   - **云端识别（推荐）**：填一个 OpenAI 兼容的语音识别服务。国内网络建议硅基流动 `https://api.siliconflow.cn/v1` + `FunAudioLLM/SenseVoiceSmall`；有海外网络可以用 Groq `https://api.groq.com/openai/v1` + `whisper-large-v3-turbo`。逐句上传，长课堂更稳，按服务商价格计费。
    - **系统识别（实验）**：不填 Key，用浏览器自带识别；免费、低延迟，但长课堂可能自动断开，且不同浏览器效果差异很大。
 3. 配置一个大模型 Key（可选）：自动答题、翻译、总结都靠它。默认预置 DeepSeek `https://api.deepseek.com/v1` + `deepseek-chat`，也支持 OpenAI、Anthropic、Gemini 以及任何 OpenAI 兼容网关。
 4. 回到首页点「开始一节课」，选模式：
