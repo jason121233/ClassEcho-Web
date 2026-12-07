@@ -7,7 +7,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node tools/inline.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
