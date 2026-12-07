@@ -1,0 +1,33 @@
+# NOTICE
+
+课堂回声 / ClassEcho Web
+Copyright (c) 2026 jason121233
+
+This project is a browser rewrite of the Android app **ClassEcho**
+(https://github.com/jason121233/ClassEcho), which is a derivative work based on
+**EyeOpener-Translator** (https://github.com/zt-Fang/EyeOpener-Translator).
+The upstream code is licensed under the Apache License, Version 2.0; a copy is
+included at `LICENSES/Apache-2.0.txt`.
+
+Original and modified portions created for ClassEcho and ClassEcho Web are
+licensed under the PolyForm Noncommercial License 1.0.0 (see `LICENSE`). The
+project as a whole is source-available and may not be used for commercial
+purposes. This does not reduce the rights granted by the Apache-2.0 license for
+the upstream code.
+
+Third-party components include, but are not limited to:
+
+- React (https://react.dev), MIT
+- React DOM (https://react.dev), MIT
+- Vite (https://vitejs.dev), MIT
+- TypeScript (https://www.typescriptlang.org), Apache-2.0
+- Playwright (https://playwright.dev), Apache-2.0 (development/testing only)
+- EyeOpener-Translator (https://github.com/zt-Fang/EyeOpener-Translator), Apache-2.0
+
+No speech-recognition or language-model weights are bundled with this project.
+Cloud ASR and LLM features call the third-party providers configured by the
+user; those services, models, and trademarks remain under their own terms and
+copyright.
+
+Each component remains under its own license and copyright. This NOTICE does
+not replace the license text shipped with any third-party component.
