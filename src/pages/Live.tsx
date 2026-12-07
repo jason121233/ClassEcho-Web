@@ -101,6 +101,8 @@ export function LiveScreen({ live }: { live: LiveEngine }) {
     }
   };
 
+  const recordOnly = session.config.mode === 'record';
+
   const partialRow: TranscriptRow | null = snap.partial
     ? { id: '__partial', startMs: snap.elapsedMs, endMs: snap.elapsedMs, text: snap.partial, source: session.config.asrEngine, translation: snap.partialTranslation }
     : null;
@@ -114,7 +116,7 @@ export function LiveScreen({ live }: { live: LiveEngine }) {
             <div>
               <h1>{session.courseName}</h1>
               <p>
-                {formatClock(snap.elapsedMs)} · {snap.status === 'paused' ? '已暂停' : snap.statusText}
+                {formatClock(snap.elapsedMs)} · {snap.status === 'paused' ? '已暂停' : recordOnly ? '录音中' : snap.statusText}
               </p>
             </div>
           </div>
@@ -123,7 +125,9 @@ export function LiveScreen({ live }: { live: LiveEngine }) {
           </button>
         </div>
         <div className="live-meta">
-          <span className="live-chip">{session.config.asrEngine === 'system' ? '系统识别' : '云端识别'}</span>
+          {!recordOnly && (
+            <span className="live-chip">{session.config.asrEngine === 'system' ? '系统识别' : '云端识别'}</span>
+          )}
           {session.config.translationEnabled && <span className="live-chip">译成 {session.config.targetLang.toUpperCase()}</span>}
           {session.config.qaEnabled && <span className="live-chip">自动答题</span>}
           {session.config.recordingEnabled && <span className="live-chip live-chip--rec">● 录音</span>}
@@ -139,8 +143,12 @@ export function LiveScreen({ live }: { live: LiveEngine }) {
                 <span />
                 <span />
               </div>
-              <h3>正在听</h3>
-              <p>把手机放在前排，麦克风朝向讲台。第一句话识别出来后会显示在这里。</p>
+              <h3>{recordOnly ? '正在录音' : '正在听'}</h3>
+              <p>
+                {recordOnly
+                  ? '这节只保存音频，不做识别。下课后可以在课程详情里回放、下载或精修。'
+                  : '把手机放在前排，麦克风朝向讲台。第一句话识别出来后会显示在这里。'}
+              </p>
             </div>
           )}
           {rows.slice(-400).map((row) => (
@@ -168,6 +176,7 @@ export function LiveScreen({ live }: { live: LiveEngine }) {
           )}
         </div>
 
+        {session.config.qaEnabled && (
         <div className="qa-dock">
           <button className="qa-dock__head" onClick={() => setQaOpen(true)}>
             <span className="qa-dock__title">
@@ -184,6 +193,7 @@ export function LiveScreen({ live }: { live: LiveEngine }) {
             )}
           </div>
         </div>
+        )}
       </div>
 
       <footer className="live-foot">
