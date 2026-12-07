@@ -1,6 +1,6 @@
 /* 课堂回声 Service Worker：应用壳离线缓存 + 静态资源 stale-while-revalidate。
    不缓存任何跨域 API 请求（课堂音频和文本不该被 Service Worker 留存）。 */
-const CACHE = 'classecho-web-v1';
+const CACHE = 'classecho-web-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
