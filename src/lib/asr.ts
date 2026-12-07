@@ -1,5 +1,6 @@
 import type { AsrProvider } from '../types';
 import { encodeWav, TARGET_RATE, VoiceSegmenter } from './audio';
+import { redactSecrets } from './util';
 
 export interface AsrCallbacks {
   onPartial: (text: string) => void;
@@ -13,7 +14,7 @@ export class AsrError extends Error {
     message: string,
     readonly status?: number,
   ) {
-    super(message);
+    super(redactSecrets(message));
     this.name = 'AsrError';
   }
 }

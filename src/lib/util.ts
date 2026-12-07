@@ -1,3 +1,11 @@
+/** 服务商的报错有时会回显 Key；在展示给用户前统一打码，避免截图/投屏泄露。 */
+export function redactSecrets(text: string): string {
+  return text
+    .replace(/\bsk-[A-Za-z0-9_-]{6,}/g, 'sk-***')
+    .replace(/([?&]key=)[^&\s]+/gi, '$1***')
+    .replace(/(Bearer\s+)[A-Za-z0-9._-]+/gi, '$1***');
+}
+
 export function uid(prefix = ''): string {
   const rand = Math.random().toString(36).slice(2, 10);
   return `${prefix}${Date.now().toString(36)}${rand}`;

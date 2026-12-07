@@ -1,4 +1,5 @@
 import type { LlmProvider } from '../types';
+import { redactSecrets } from './util';
 
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
@@ -20,7 +21,7 @@ export class LlmError extends Error {
   hint?: string;
 
   constructor(message: string, status?: number, hint?: string) {
-    super(message);
+    super(redactSecrets(message));
     this.name = 'LlmError';
     this.status = status;
     this.hint = hint;
@@ -339,7 +340,7 @@ export function extractJson<T = unknown>(raw: string): T | null {
 }
 
 export function describeLlmError(e: unknown): string {
-  if (e instanceof LlmError) return e.hint ? `${e.message}（${e.hint}）` : e.message;
+  if (e instanceof LlmError) return redactSecrets(e.hint ? `${e.message}（${e.hint}）` : e.message);
   if (e instanceof DOMException && e.name === 'AbortError') return '已取消。';
-  return e instanceof Error ? e.message : String(e);
+  return redactSecrets(e instanceof Error ? e.message : String(e));
 }
